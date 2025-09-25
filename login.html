@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login</title>
+        <link rel="shortcut icon" href="https://t3.ftcdn.net/jpg/04/01/11/40/360_F_401114031_dmYBKsjAZfdv75mGTIKeVMREP3oxHR4l.jpg" type="image/x-icon">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+        <style>
+            body{
+                background: url("./login back.jpg")no-repeat;
+                background-size: cover;
+                height: 100vh;
+
+            }
+        </style>
+    
+</head>
+<body>
+    <div class="bank row " style="margin-top: 160px;" >
+     <div class="col-4"></div>
+     <div class="col-4 container" style="margin-left: 100px; background-color: rgb(0, 0, 0); border: 20px; opacity: 0.6;">
+        <img style="margin-left: 190px;" src="https://th.bing.com/th/id/R.30f01ca71bc16f7d76b1c70022a598a9?rik=doDEBkMFrbvXrA&riu=http%3a%2f%2fwww.pngall.com%2fwp-content%2fuploads%2f1%2fBank-PNG-File.png&ehk=VB8Y%2bO%2fuciPDXhGsJ%2bhkagdeKWKTITdh%2bXmeHr2dSKA%3d&risl=&pid=ImgRaw&r=0" height="100px" width="100px" alt="">
+      <h3 style="text-align: center; color: blue;">My Bank</h3>
+      <input id="acno" type="text" placeholder="Account number" class="form-control w-70" required><br>
+      <input id="pass" type="password" placeholder="Password" class="form-control w-70" required><br>
+      <button onclick="banklogin() " class="btn btn-primary form-control w-50" style="margin-left: 120px;">Login</button><br><br>
+
+       <a class="text-yellow-600" style="margin-left: 150px;"> Forgot password  <span> OR </span>Sign in</a>
+    </div>
+     <div class="col-4"></div>
+    </div>
+
+<script>
+  function banklogin() {
+    const Acno = document.getElementById("acno").value;
+    const Password = document.getElementById("pass").value;
+
+    if (Acno === "" || Password === "") {
+      alert("Please fill in both account number and password");
+      return;
+    }
+
+    if (localStorage.getItem(Acno)) {
+      const data = JSON.parse(localStorage.getItem(Acno));
+
+      if (data.Password === Password) {
+        alert("Login successful");
+
+        document.getElementById("acno").value = "";
+        document.getElementById("pass").value = "";
+
+        window.location = "./main.html";
+      } else {
+        alert("Invalid password");
+      }
+    } else {
+      alert("Invalid account number");
+    }
+  }
+</script>
+
+
+
+</body>
+</html>
